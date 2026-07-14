@@ -1,0 +1,48 @@
+Initial commit: SecureVault - encrypted photo/video vault for Android
+
+First working version of SecureVault, an open-source Android app for
+hiding and encrypting personal photos and videos entirely on-device.
+No accounts, no cloud, no analytics - everything stays on the phone.
+
+Core security:
+- AES-256-GCM file encryption, streamed in 64KB chunks so large videos
+  don't need to fit in memory
+- Master key lives in Android Keystore (StrongBox-backed where the
+  hardware supports it) and never leaves it in plaintext - the app can
+  ask the Keystore to encrypt/decrypt but can't read the raw key
+- PIN is hashed with PBKDF2-HMAC-SHA256 (120k iterations, random salt
+  per user) before it ever touches disk - the PIN itself is never
+  stored anywhere
+- 5 failed unlock attempts trigger exponential backoff lockout
+- Decoy vault: a second PIN opens a completely separate, empty-looking
+  vault with its own encryption key, so there's no way to prove the
+  real vault exists from the decoy PIN alone
+- GCM's auth tag catches any tampering or corruption on decrypt
+  automatically; a stored SHA-256 hash plus a daily background check
+  catch silent corruption before you'd discover it by accident
+
+Features:
+- Hide/unhide photos and videos through the system photo picker, with
+  the option to securely wipe the original after encrypting it
+- Folders, search, and filtering across hidden media
+- PIN and biometric (fingerprint/face) unlock
+- Auto-lock after a configurable period of inactivity
+- Intruder selfie - optionally snaps a front-camera photo on a failed
+  unlock attempt, stored encrypted like everything else
+- Password-protected backup/restore that can move between devices
+- Dark and light themes, Material 3 design
+- English, Spanish, French, and German translations included
+
+Architecture:
+- Kotlin, Jetpack Compose, MVVM + Clean Architecture (domain layer has
+  no Android framework dependencies)
+- Room for local metadata, DataStore for settings/auth state, Hilt for
+  dependency injection, WorkManager for the background integrity check
+- Unit tests for the crypto and auth/lockout logic, plus an
+  instrumentation test that runs against the real on-device Keystore
+
+Runs on Android 6.0 (API 23) and up. No INTERNET permission is
+requested in the manifest at all, so "works fully offline" is enforced
+by the OS rather than just being a promise in the README.
+
+Licensed under MIT.

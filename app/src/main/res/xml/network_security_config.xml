@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SecureVault requests no INTERNET permission at all, so this config is inert in practice.
+  It's kept as defense-in-depth documentation of intent, and so the app fails safely
+  if a future dependency ever tries to open a socket.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

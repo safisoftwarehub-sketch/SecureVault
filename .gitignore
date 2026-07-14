@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Signing — never commit real keystores or credentials
+*.jks
+*.keystore
+keystore.properties
+
+# Build outputs
+app/build/
+app/release/
+app/debug/
+
+# Gradle wrapper jar is intentionally NOT ignored — see README for why it's
+# missing from this archive and how to regenerate it.
